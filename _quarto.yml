@@ -1,0 +1,27 @@
+project:
+  type: website
+
+website:
+  title: "Comparative Analysis of Bathroom Contamination from Electric Hand Dryers vs. Paper Towels"
+  navbar:
+    right:
+      - icon: github
+        href: 
+    left:
+      - text: QMRA - Surface Transmission
+        href: "1.0 QMRA-surface.qmd""
+      - text: QMRA - Air Transmission
+        href: "1.0 QMRA-air.qmd""
+
+
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    toc: true
+
+
+execute:
+  freeze: auto
