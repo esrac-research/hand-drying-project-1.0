@@ -6,12 +6,10 @@ website:
   navbar:
     right:
       - icon: github
-        href: 
+        href: https://github.com/anormanaz/hand-drying-project-1.0
     left:
       - text: QMRA - Surface Transmission
-        href: "1.0 QMRA-surface.qmd""
-      - text: QMRA - Air Transmission
-        href: "1.0 QMRA-air.qmd""
+        href: "1.0 QMRA-surface.qmd"
 
 
 
