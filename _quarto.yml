@@ -6,10 +6,10 @@ website:
   navbar:
     right:
       - icon: github
-        href: https://github.com/anormanaz/hand-drying-project-1.0
+        href: "https://github.com/anormanaz/hand-drying-project-1.0"
     left:
       - text: QMRA - Surface Transmission
-        href: "1.0 QMRA-surface.qmd"
+        href: "1.0-QMRA-surface.qmd"
 
 
 
@@ -19,6 +19,7 @@ format:
       light: flatly
       dark: darkly
     toc: true
+    code-overflow: wrap
 
 
 execute:
