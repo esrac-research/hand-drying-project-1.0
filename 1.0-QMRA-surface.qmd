@@ -237,8 +237,6 @@ c_ecoli_low_bin_pt             <- get_surface_value(surface_means_ecoli_low,
 
 ```
 
-Helper function to extract and label data by each device type
-
 ```{r}
 #| echo: false
 #| output: false
@@ -339,13 +337,14 @@ ggplot(
   )
 
 ggsave(
-  "adjusted_heatmap.png",  # or .jpg
+  filename="adjusted_heatmap.png",
+  path="figures",
   width = 8, height = 6, dpi = 300
 )
 
 ```
 
-![](adjusted_heatmap.png)
+![](figures/adjusted_heatmap.png)
 
 ## Parameters
 
@@ -758,7 +757,7 @@ noro_nonhepa_rw <- fractional_function(
 #get_summary_stats(noro_nonhepa_rw)
 ```
 
-## Results Table
+## Results Summary
 
 ```{r}
 #| code-fold: true
@@ -857,10 +856,9 @@ surface_table <- surface_results |>
     style = gt::cell_text(weight = "bold"),
     locations = gt::cells_column_labels()
   ) |>
-  # Germ-level rows (E. coli, Norovirus): gray fill + bold
+  # Germ-level rows (E. coli, Norovirus): bold
   gt::tab_style(
     style = list(
-      gt::cell_fill(color = "#E6E6E6"),
       gt::cell_text(weight = "bold")
     ),
     locations = gt::cells_body(

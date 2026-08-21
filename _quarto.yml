@@ -1,15 +1,18 @@
 project:
   type: website
+  output-dir: _site
 
 website:
-  title: "Comparative Analysis of Bathroom Contamination from Electric Hand Dryers vs. Paper Towels"
+  title: "Electric Hand Dryers vs. Paper Towels"
   navbar:
     right:
       - icon: github
-        href: "https://github.com/anormanaz/hand-drying-project-1.0"
+        href: "https://github.com/esrac-research/hand-drying-project-1.0"
     left:
       - text: QMRA - Surface Transmission
         href: "1.0-QMRA-surface.qmd"
+      - text: QMRA - Air Transmission
+        href: "1.0-QMRA-air.qmd"
 
 
 

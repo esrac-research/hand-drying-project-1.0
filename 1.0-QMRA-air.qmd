@@ -1,0 +1,354 @@
+---
+title: "Comparative Analysis of Bathroom Contamination from Electric Hand Dryers vs. Paper Towels - Airborne QMRA"
+format:
+  html:
+    code-tools: true
+    code-overflow: wrap
+    code-line-numbers: true
+    embed-resources: true
+editor: visual
+code-annotations: hover
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show code - package loading"
+
+#Install packman once in Console:
+#install.packages("pacman")
+
+pacman::p_load(
+  stats4,
+  evd,
+  triangle,
+  truncdist,
+  scales, 
+  gt,
+  EnvStats
+  )
+```
+
+```{r}
+iterations <- 10000
+set.seed(103106)
+```
+
+## Parameters
+
+#### General parameters
+
+Restroom occupancy time was estimated using published public restroom observational data. To represent a general population without sex-specific stratification, a 50/50 average was applied across male and female observations from these studies, resulting in a mean dwell time of 137.6 seconds (2.29 minutes).
+
+Only four of the viral exposure conditions produced detectable airborne concentrations. For these, concentrations were averaged across all replicates and sampling distances (n = 9) to generate fixed input values for the model. Conditions with no detectable virus across all replicates (dryers at low concentrations, paper towels at real-word levels) automatically resulted in zero-value risks due to the absence of measurable exposure.
+
+```{r}
+
+#pulmonary ventilation rate (minutes))
+IR <- rtrunc(iterations,"norm", a = 0, b = Inf, mean = 0.012, sd = 0.0025)
+
+#time in minutes 
+t_occupancy <- 2.2933
+
+#viral air concentrations
+c_air_pt_low <- 115.7407
+c_air_recessed_rw <- 370.3704
+c_air_surfmount_rw <- 105.8201
+c_air_nonhepa_rw <- 238.9486
+
+H1N1_alpha <- 9.04E-01
+H1N1_n50 <- 1.25E+06
+
+H3N2_alpha <- 4.29E-01
+H3N2_n50 <- 6.66E+05
+
+```
+
+## Functions
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show code - Dose-response functions"
+
+dose_function <- function(C){
+  C * IR * t_occupancy
+}
+
+beta_Poisson_function <- function(dose, alpha, n50 ){
+  1 - ((1 + dose * (2^(1/alpha) - 1) / n50)^(-alpha))
+}
+
+adeno_k <- 6.07E-01
+exponential_function <- function(k,dose){
+  1 - exp(-k * dose )
+}
+
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show code - helper function for returning summary stats"
+
+get_summary_stats <- function(x) {
+ data.frame(
+  Min = sprintf("%.2E", min(x)),
+  Median = sprintf("%.2E", median(x)),
+  Max = sprintf("%.2E", max(x)),
+  Mean = sprintf("%.2E", mean(x))
+)
+}
+```
+
+## H1N1
+
+#### Paper towels, low titer
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show code"
+
+H1N1_air_pt_low <-beta_Poisson_function(
+  dose=dose_function(
+    C=c_air_pt_low),
+  alpha=H1N1_alpha,
+  n50=H1N1_n50
+  )
+
+get_summary_stats(H1N1_air_pt_low)
+```
+
+#### Recessed dryer, real world
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show code"
+
+H1N1_air_recessed_rw <-beta_Poisson_function(
+  dose=dose_function(
+    C=c_air_recessed_rw),
+  alpha=H1N1_alpha,
+  n50=H1N1_n50
+  )
+
+get_summary_stats(H1N1_air_recessed_rw)
+```
+
+#### Surface-mounted dryer, real world
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show code"
+
+H1N1_air_surfmount_rw <-beta_Poisson_function(
+  dose=dose_function(
+    C=c_air_surfmount_rw),
+  alpha=H1N1_alpha,
+  n50=H1N1_n50
+  )
+
+get_summary_stats(H1N1_air_surfmount_rw)
+```
+
+#### Non HEPA real world
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show code"
+
+H1N1_air_nonhepa_rw <-beta_Poisson_function(
+  dose=dose_function(
+    C=c_air_nonhepa_rw),
+  alpha=H1N1_alpha,
+  n50=H1N1_n50
+  )
+
+get_summary_stats(H1N1_air_nonhepa_rw)
+```
+
+## H3N2
+
+#### Paper towels, low titer
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show code"
+
+H3N2_air_pt_low <-beta_Poisson_function(
+  dose=dose_function(
+    C=c_air_pt_low),
+  alpha=H3N2_alpha,
+  n50=H3N2_n50
+  )
+
+get_summary_stats(H3N2_air_pt_low)
+```
+
+#### Recessed dryer, real world
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show code"
+
+H3N2_air_recessed_rw <-beta_Poisson_function(
+  dose=dose_function(
+    C=c_air_recessed_rw),
+  alpha=H3N2_alpha,
+  n50=H3N2_n50
+  )
+
+get_summary_stats(H3N2_air_recessed_rw)
+```
+
+#### Surface-mounted dryer, real world
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show code"
+
+H3N2_air_surfmount_rw <-beta_Poisson_function(
+  dose=dose_function(
+    C=c_air_surfmount_rw),
+  alpha=H3N2_alpha,
+  n50=H3N2_n50
+  )
+
+get_summary_stats(H3N2_air_surfmount_rw)
+```
+
+#### Non HEPA real world
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show code"
+
+H3N2_air_nonhepa_rw <-beta_Poisson_function(
+  dose=dose_function(
+    C=c_air_nonhepa_rw),
+  alpha=H3N2_alpha,
+  n50=H3N2_n50
+  )
+
+get_summary_stats(H3N2_air_nonhepa_rw)
+```
+
+## Results Summary
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show code - air risk summary table"
+
+air_summary_row <- function(label, x) {
+  tibble::tibble(
+    Scenario = label,
+    Min = min(x),
+    Median = median(x),
+    Max = max(x),
+    Mean = mean(x)
+  )
+}
+
+air_section_row <- function(label) {
+  tibble::tibble(
+    Scenario = label,
+    Min = NA_real_,
+    Median = NA_real_,
+    Max = NA_real_,
+    Mean = NA_real_
+  )
+}
+
+air_results <- dplyr::bind_rows(
+  air_section_row("H1N1"),
+  air_section_row("Low Titer"),
+  air_summary_row("Paper Towels", H1N1_air_pt_low),
+  air_section_row("Real-World"),
+  air_summary_row("Recessed Dryer", H1N1_air_recessed_rw),
+  air_summary_row("Surface-Mounted Dryer (HEPA)", H1N1_air_surfmount_rw),
+  air_summary_row("Surface-Mounted Dryer (non-HEPA)", H1N1_air_nonhepa_rw),
+
+  air_section_row("H3N2"),
+  air_section_row("Low Titer"),
+  air_summary_row("Paper Towels", H3N2_air_pt_low),
+  air_section_row("Real-World"),
+  air_summary_row("Recessed Dryer", H3N2_air_recessed_rw),
+  air_summary_row("Surface-Mounted Dryer (HEPA)", H3N2_air_surfmount_rw),
+  air_summary_row("Surface-Mounted Dryer (non-HEPA)", H3N2_air_nonhepa_rw)
+)
+
+air_results <- air_results |>
+  dplyr::mutate(
+    .air_row_type = dplyr::case_when(
+      Scenario %in% c("H1N1", "H3N2") ~ "virus",
+      Scenario %in% c("Low Titer", "Real-World") ~ "subheader",
+      TRUE ~ "data"
+    )
+  )
+
+apply_air_risk_color <- function(air_table, df, color, lower, upper = Inf) {
+  cols <- c("Min", "Median", "Max", "Mean")
+  data_rows <- which(df$.air_row_type == "data")
+  
+  for (col in cols) {
+    for (r in data_rows) {
+      val <- df[[col]][r]
+      if (!is.na(val) && val > lower && val <= upper) {
+        air_table <- air_table |>
+          gt::tab_style(
+            style = list(
+              gt::cell_fill(color = color),
+              gt::cell_text(color = "black")
+            ),
+            locations = gt::cells_body(
+              columns = dplyr::all_of(col),
+              rows = r
+            )
+          )
+      }
+    }
+  }
+  air_table
+}
+
+air_table <- air_results |>
+  dplyr::select(-".air_row_type") |>
+  gt::gt() |>
+  gt::tab_header(title = "Air Exposure Infection Risk Summary") |>
+  gt::fmt_scientific(
+    columns = c(Min, Median, Max, Mean),
+    decimals = 2,
+    exp_style = "E",
+    force_sign_n = TRUE
+  ) |>
+  gt::sub_missing(columns = dplyr::everything(), missing_text = "") |>
+  gt::tab_style(
+    style = gt::cell_text(weight = "bold"),
+    locations = gt::cells_column_labels()
+  ) |>
+  # Virus-level rows: bold
+  gt::tab_style(
+    style = list(
+
+      gt::cell_text(weight = "bold")
+    ),
+    locations = gt::cells_body(
+      rows = air_results$.air_row_type == "virus"
+    )
+  ) |>
+  # Subheader rows: bold only
+  gt::tab_style(
+    style = gt::cell_text(weight = "bold"),
+    locations = gt::cells_body(
+      rows = air_results$.air_row_type == "subheader"
+    )
+  ) |>
+  gt::tab_source_note(
+    source_note = "Light orange indicates risk >1 in 100,000 (1e-5); red indicates risk >1 in 10,000 (1e-4)."
+  )
+
+air_table <- apply_air_risk_color(air_table, air_results, "#FCE4D6", lower = 1e-5, upper = 1e-4)
+air_table <- apply_air_risk_color(air_table, air_results, "#F8696B", lower = 1e-4)
+
+air_table
+```
