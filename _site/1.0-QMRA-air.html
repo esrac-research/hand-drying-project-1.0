@@ -4304,7 +4304,7 @@ vertical-align: -.125em;
 <section id="general-parameters" class="level4">
 <h4 class="anchored" data-anchor-id="general-parameters">General parameters</h4>
 <p>Restroom occupancy time was estimated using published public restroom observational data. To represent a general population without sex-specific stratification, a 50/50 average was applied across male and female observations from these studies, resulting in a mean dwell time of 137.6 seconds (2.29 minutes).</p>
-<p>Only four of the viral exposure conditions produced detectable airborne concentrations. For these, concentrations were averaged across all replicates and sampling distances (n = 9) to generate fixed input values for the model. Conditions with no detectable virus across all replicates (dryers at low concentrations, paper towels at real-word levels) automatically resulted in zero-value risks due to the absence of measurable exposure.</p>
+<p>Only four of the viral exposure conditions produced detectable airborne concentrations. For these, concentrations were averaged across all replicates and sampling distances (n = 9) to generate fixed input values for the model. Conditions with no detectable virus across all replicates (dryers at low concentrations, paper towels at high-titer food handling (htfh) levels) automatically resulted in zero-value risks due to the absence of measurable exposure.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a><span class="co">#pulmonary ventilation rate (minutes))</span></span>
 <span id="cb3-2"><a href="#cb3-2"></a>IR <span class="ot">&lt;-</span> <span class="fu">rtrunc</span>(iterations,<span class="st">&quot;norm&quot;</span>, <span class="at">a =</span> <span class="dv">0</span>, <span class="at">b =</span> <span class="cn">Inf</span>, <span class="at">mean =</span> <span class="fl">0.012</span>, <span class="at">sd =</span> <span class="fl">0.0025</span>)</span>
@@ -4377,8 +4377,8 @@ vertical-align: -.125em;
 </details>
 </div>
 </section>
-<section id="recessed-dryer-real-world" class="level4">
-<h4 class="anchored" data-anchor-id="recessed-dryer-real-world">Recessed dryer, real world</h4>
+<section id="recessed-dryer-htfh" class="level4">
+<h4 class="anchored" data-anchor-id="recessed-dryer-htfh">Recessed dryer, htfh</h4>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -4393,8 +4393,8 @@ vertical-align: -.125em;
 </details>
 </div>
 </section>
-<section id="surface-mounted-dryer-real-world" class="level4">
-<h4 class="anchored" data-anchor-id="surface-mounted-dryer-real-world">Surface-mounted dryer, real world</h4>
+<section id="surface-mounted-dryer-htfh" class="level4">
+<h4 class="anchored" data-anchor-id="surface-mounted-dryer-htfh">Surface-mounted dryer, htfh</h4>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -4409,8 +4409,8 @@ vertical-align: -.125em;
 </details>
 </div>
 </section>
-<section id="non-hepa-real-world" class="level4">
-<h4 class="anchored" data-anchor-id="non-hepa-real-world">Non HEPA real world</h4>
+<section id="non-hepa-htfh" class="level4">
+<h4 class="anchored" data-anchor-id="non-hepa-htfh">Non HEPA htfh</h4>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -4444,8 +4444,8 @@ vertical-align: -.125em;
 </details>
 </div>
 </section>
-<section id="recessed-dryer-real-world-1" class="level4">
-<h4 class="anchored" data-anchor-id="recessed-dryer-real-world-1">Recessed dryer, real world</h4>
+<section id="recessed-dryer-htfh-1" class="level4">
+<h4 class="anchored" data-anchor-id="recessed-dryer-htfh-1">Recessed dryer, htfh</h4>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -4460,8 +4460,8 @@ vertical-align: -.125em;
 </details>
 </div>
 </section>
-<section id="surface-mounted-dryer-real-world-1" class="level4">
-<h4 class="anchored" data-anchor-id="surface-mounted-dryer-real-world-1">Surface-mounted dryer, real world</h4>
+<section id="surface-mounted-dryer-htfh-1" class="level4">
+<h4 class="anchored" data-anchor-id="surface-mounted-dryer-htfh-1">Surface-mounted dryer, htfh</h4>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -4476,8 +4476,8 @@ vertical-align: -.125em;
 </details>
 </div>
 </section>
-<section id="non-hepa-real-world-1" class="level4">
-<h4 class="anchored" data-anchor-id="non-hepa-real-world-1">Non HEPA real world</h4>
+<section id="non-hepa-htfh-1" class="level4">
+<h4 class="anchored" data-anchor-id="non-hepa-htfh-1">Non HEPA htfh</h4>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -4522,7 +4522,7 @@ vertical-align: -.125em;
 <span id="cb14-22"><a href="#cb14-22"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;H1N1&quot;</span>),</span>
 <span id="cb14-23"><a href="#cb14-23"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;Low Titer&quot;</span>),</span>
 <span id="cb14-24"><a href="#cb14-24"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Paper Towels&quot;</span>, H1N1_air_pt_low),</span>
-<span id="cb14-25"><a href="#cb14-25"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;Real-World&quot;</span>),</span>
+<span id="cb14-25"><a href="#cb14-25"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;High-Titer Food Handling&quot;</span>),</span>
 <span id="cb14-26"><a href="#cb14-26"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Recessed Dryer&quot;</span>, H1N1_air_recessed_rw),</span>
 <span id="cb14-27"><a href="#cb14-27"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Surface-Mounted Dryer (HEPA)&quot;</span>, H1N1_air_surfmount_rw),</span>
 <span id="cb14-28"><a href="#cb14-28"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Surface-Mounted Dryer (non-HEPA)&quot;</span>, H1N1_air_nonhepa_rw),</span>
@@ -4530,7 +4530,7 @@ vertical-align: -.125em;
 <span id="cb14-30"><a href="#cb14-30"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;H3N2&quot;</span>),</span>
 <span id="cb14-31"><a href="#cb14-31"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;Low Titer&quot;</span>),</span>
 <span id="cb14-32"><a href="#cb14-32"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Paper Towels&quot;</span>, H3N2_air_pt_low),</span>
-<span id="cb14-33"><a href="#cb14-33"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;Real-World&quot;</span>),</span>
+<span id="cb14-33"><a href="#cb14-33"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;High-Titer Food Handling&quot;</span>),</span>
 <span id="cb14-34"><a href="#cb14-34"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Recessed Dryer&quot;</span>, H3N2_air_recessed_rw),</span>
 <span id="cb14-35"><a href="#cb14-35"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Surface-Mounted Dryer (HEPA)&quot;</span>, H3N2_air_surfmount_rw),</span>
 <span id="cb14-36"><a href="#cb14-36"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Surface-Mounted Dryer (non-HEPA)&quot;</span>, H3N2_air_nonhepa_rw)</span>
@@ -4540,7 +4540,7 @@ vertical-align: -.125em;
 <span id="cb14-40"><a href="#cb14-40"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
 <span id="cb14-41"><a href="#cb14-41"></a>    <span class="at">.air_row_type =</span> dplyr<span class="sc">::</span><span class="fu">case_when</span>(</span>
 <span id="cb14-42"><a href="#cb14-42"></a>      Scenario <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;H1N1&quot;</span>, <span class="st">&quot;H3N2&quot;</span>) <span class="sc">~</span> <span class="st">&quot;virus&quot;</span>,</span>
-<span id="cb14-43"><a href="#cb14-43"></a>      Scenario <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Low Titer&quot;</span>, <span class="st">&quot;Real-World&quot;</span>) <span class="sc">~</span> <span class="st">&quot;subheader&quot;</span>,</span>
+<span id="cb14-43"><a href="#cb14-43"></a>      Scenario <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Low Titer&quot;</span>, <span class="st">&quot;High-Titer Food Handling&quot;</span>) <span class="sc">~</span> <span class="st">&quot;subheader&quot;</span>,</span>
 <span id="cb14-44"><a href="#cb14-44"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">&quot;data&quot;</span></span>
 <span id="cb14-45"><a href="#cb14-45"></a>    )</span>
 <span id="cb14-46"><a href="#cb14-46"></a>  )</span>
@@ -4603,13 +4603,12 @@ vertical-align: -.125em;
 <span id="cb14-103"><a href="#cb14-103"></a>    )</span>
 <span id="cb14-104"><a href="#cb14-104"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb14-105"><a href="#cb14-105"></a>  gt<span class="sc">::</span><span class="fu">tab_source_note</span>(</span>
-<span id="cb14-106"><a href="#cb14-106"></a>    <span class="at">source_note =</span> <span class="st">&quot;Light orange indicates risk &gt;1 in 100,000 (1e-5); red indicates risk &gt;1 in 10,000 (1e-4).&quot;</span></span>
+<span id="cb14-106"><a href="#cb14-106"></a>    <span class="at">source_note =</span> <span class="st">&quot;Light orange indicates risk &gt;1 in 1,000,000 (1e-6)&quot;</span></span>
 <span id="cb14-107"><a href="#cb14-107"></a>  )</span>
 <span id="cb14-108"><a href="#cb14-108"></a></span>
-<span id="cb14-109"><a href="#cb14-109"></a>air_table <span class="ot">&lt;-</span> <span class="fu">apply_air_risk_color</span>(air_table, air_results, <span class="st">&quot;#FCE4D6&quot;</span>, <span class="at">lower =</span> <span class="fl">1e-5</span>, <span class="at">upper =</span> <span class="fl">1e-4</span>)</span>
-<span id="cb14-110"><a href="#cb14-110"></a>air_table <span class="ot">&lt;-</span> <span class="fu">apply_air_risk_color</span>(air_table, air_results, <span class="st">&quot;#F8696B&quot;</span>, <span class="at">lower =</span> <span class="fl">1e-4</span>)</span>
-<span id="cb14-111"><a href="#cb14-111"></a></span>
-<span id="cb14-112"><a href="#cb14-112"></a>air_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-109"><a href="#cb14-109"></a>air_table <span class="ot">&lt;-</span> <span class="fu">apply_air_risk_color</span>(air_table, air_results, <span class="st">&quot;#FCE4D6&quot;</span>, <span class="at">lower =</span> <span class="fl">1e-6</span>)</span>
+<span id="cb14-110"><a href="#cb14-110"></a></span>
+<span id="cb14-111"><a href="#cb14-111"></a>air_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="mzsahscfdb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -5055,12 +5054,12 @@ height: 0px !important;
 <tr class="odd">
 <td class="gt_row gt_left" headers="Scenario">Paper Towels</td>
 <td class="gt_row gt_right" headers="Min">5.95E−07</td>
-<td class="gt_row gt_right" headers="Median">2.65E−06</td>
-<td class="gt_row gt_right" headers="Max">4.87E−06</td>
-<td class="gt_row gt_right" headers="Mean">2.65E−06</td>
+<td class="gt_row gt_right" headers="Median" style="background-color: #FCE4D6; color: #000000">2.65E−06</td>
+<td class="gt_row gt_right" headers="Max" style="background-color: #FCE4D6; color: #000000">4.87E−06</td>
+<td class="gt_row gt_right" headers="Mean" style="background-color: #FCE4D6; color: #000000">2.65E−06</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Scenario" style="font-weight: bold">Real-World</td>
+<td class="gt_row gt_left" headers="Scenario" style="font-weight: bold">High-Titer Food Handling</td>
 <td class="gt_row gt_right" headers="Min" style="font-weight: bold"><br>
 </td>
 <td class="gt_row gt_right" headers="Median" style="font-weight: bold"><br>
@@ -5072,24 +5071,24 @@ height: 0px !important;
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Scenario">Recessed Dryer</td>
-<td class="gt_row gt_right" headers="Min">1.90E−06</td>
-<td class="gt_row gt_right" headers="Median">8.47E−06</td>
+<td class="gt_row gt_right" headers="Min" style="background-color: #FCE4D6; color: #000000">1.90E−06</td>
+<td class="gt_row gt_right" headers="Median" style="background-color: #FCE4D6; color: #000000">8.47E−06</td>
 <td class="gt_row gt_right" headers="Max" style="background-color: #FCE4D6; color: #000000">1.56E−05</td>
-<td class="gt_row gt_right" headers="Mean">8.48E−06</td>
+<td class="gt_row gt_right" headers="Mean" style="background-color: #FCE4D6; color: #000000">8.48E−06</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Scenario">Surface-Mounted Dryer (HEPA)</td>
 <td class="gt_row gt_right" headers="Min">5.44E−07</td>
-<td class="gt_row gt_right" headers="Median">2.42E−06</td>
-<td class="gt_row gt_right" headers="Max">4.45E−06</td>
-<td class="gt_row gt_right" headers="Mean">2.42E−06</td>
+<td class="gt_row gt_right" headers="Median" style="background-color: #FCE4D6; color: #000000">2.42E−06</td>
+<td class="gt_row gt_right" headers="Max" style="background-color: #FCE4D6; color: #000000">4.45E−06</td>
+<td class="gt_row gt_right" headers="Mean" style="background-color: #FCE4D6; color: #000000">2.42E−06</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Scenario">Surface-Mounted Dryer (non-HEPA)</td>
-<td class="gt_row gt_right" headers="Min">1.23E−06</td>
-<td class="gt_row gt_right" headers="Median">5.46E−06</td>
+<td class="gt_row gt_right" headers="Min" style="background-color: #FCE4D6; color: #000000">1.23E−06</td>
+<td class="gt_row gt_right" headers="Median" style="background-color: #FCE4D6; color: #000000">5.46E−06</td>
 <td class="gt_row gt_right" headers="Max" style="background-color: #FCE4D6; color: #000000">1.00E−05</td>
-<td class="gt_row gt_right" headers="Mean">5.47E−06</td>
+<td class="gt_row gt_right" headers="Mean" style="background-color: #FCE4D6; color: #000000">5.47E−06</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Scenario" style="font-weight: bold">H3N2</td>
@@ -5115,13 +5114,13 @@ height: 0px !important;
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Scenario">Paper Towels</td>
-<td class="gt_row gt_right" headers="Min">1.85E−06</td>
-<td class="gt_row gt_right" headers="Median">8.24E−06</td>
+<td class="gt_row gt_right" headers="Min" style="background-color: #FCE4D6; color: #000000">1.85E−06</td>
+<td class="gt_row gt_right" headers="Median" style="background-color: #FCE4D6; color: #000000">8.24E−06</td>
 <td class="gt_row gt_right" headers="Max" style="background-color: #FCE4D6; color: #000000">1.52E−05</td>
-<td class="gt_row gt_right" headers="Mean">8.25E−06</td>
+<td class="gt_row gt_right" headers="Mean" style="background-color: #FCE4D6; color: #000000">8.25E−06</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Scenario" style="font-weight: bold">Real-World</td>
+<td class="gt_row gt_left" headers="Scenario" style="font-weight: bold">High-Titer Food Handling</td>
 <td class="gt_row gt_right" headers="Min" style="font-weight: bold"><br>
 </td>
 <td class="gt_row gt_right" headers="Median" style="font-weight: bold"><br>
@@ -5133,28 +5132,28 @@ height: 0px !important;
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Scenario">Recessed Dryer</td>
-<td class="gt_row gt_right" headers="Min">5.93E−06</td>
+<td class="gt_row gt_right" headers="Min" style="background-color: #FCE4D6; color: #000000">5.93E−06</td>
 <td class="gt_row gt_right" headers="Median" style="background-color: #FCE4D6; color: #000000">2.64E−05</td>
 <td class="gt_row gt_right" headers="Max" style="background-color: #FCE4D6; color: #000000">4.85E−05</td>
 <td class="gt_row gt_right" headers="Mean" style="background-color: #FCE4D6; color: #000000">2.64E−05</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Scenario">Surface-Mounted Dryer (HEPA)</td>
-<td class="gt_row gt_right" headers="Min">1.70E−06</td>
-<td class="gt_row gt_right" headers="Median">7.54E−06</td>
+<td class="gt_row gt_right" headers="Min" style="background-color: #FCE4D6; color: #000000">1.70E−06</td>
+<td class="gt_row gt_right" headers="Median" style="background-color: #FCE4D6; color: #000000">7.54E−06</td>
 <td class="gt_row gt_right" headers="Max" style="background-color: #FCE4D6; color: #000000">1.39E−05</td>
-<td class="gt_row gt_right" headers="Mean">7.54E−06</td>
+<td class="gt_row gt_right" headers="Mean" style="background-color: #FCE4D6; color: #000000">7.54E−06</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Scenario">Surface-Mounted Dryer (non-HEPA)</td>
-<td class="gt_row gt_right" headers="Min">3.83E−06</td>
+<td class="gt_row gt_right" headers="Min" style="background-color: #FCE4D6; color: #000000">3.83E−06</td>
 <td class="gt_row gt_right" headers="Median" style="background-color: #FCE4D6; color: #000000">1.70E−05</td>
 <td class="gt_row gt_right" headers="Max" style="background-color: #FCE4D6; color: #000000">3.13E−05</td>
 <td class="gt_row gt_right" headers="Mean" style="background-color: #FCE4D6; color: #000000">1.70E−05</td>
 </tr>
 </tbody><tfoot class="gt_sourcenotes">
 <tr class="odd">
-<td colspan="5" class="gt_sourcenote">Light orange indicates risk &gt;1 in 100,000 (1e-5); red indicates risk &gt;1 in 10,000 (1e-4).</td>
+<td colspan="5" class="gt_sourcenote">Light orange indicates risk &gt;1 in 1,000,000 (1e-6)</td>
 </tr>
 </tfoot>
 
@@ -5717,7 +5716,7 @@ height: 0px !important;
 <span id="cb15-46"><a href="#cb15-46"></a></span>
 <span id="cb15-47"><a href="#cb15-47"></a>Restroom occupancy time was estimated using published public restroom observational data. To represent a general population without sex-specific stratification, a 50/50 average was applied across male and female observations from these studies, resulting in a mean dwell time of 137.6 seconds (2.29 minutes).</span>
 <span id="cb15-48"><a href="#cb15-48"></a></span>
-<span id="cb15-49"><a href="#cb15-49"></a>Only four of the viral exposure conditions produced detectable airborne concentrations. For these, concentrations were averaged across all replicates and sampling distances (n = 9) to generate fixed input values for the model. Conditions with no detectable virus across all replicates (dryers at low concentrations, paper towels at real-word levels) automatically resulted in zero-value risks due to the absence of measurable exposure.</span>
+<span id="cb15-49"><a href="#cb15-49"></a>Only four of the viral exposure conditions produced detectable airborne concentrations. For these, concentrations were averaged across all replicates and sampling distances (n = 9) to generate fixed input values for the model. Conditions with no detectable virus across all replicates (dryers at low concentrations, paper towels at high-titer food handling (htfh) levels) automatically resulted in zero-value risks due to the absence of measurable exposure.</span>
 <span id="cb15-50"><a href="#cb15-50"></a></span>
 <span id="cb15-53"><a href="#cb15-53"></a><span class="in">```{r}</span></span>
 <span id="cb15-54"><a href="#cb15-54"></a><span class="co">#pulmonary ventilation rate (minutes))</span></span>
@@ -5793,7 +5792,7 @@ height: 0px !important;
 <span id="cb15-130"><a href="#cb15-130"></a><span class="co">#get_summary_stats(H1N1_air_pt_low)</span></span>
 <span id="cb15-131"><a href="#cb15-131"></a><span class="in">```</span></span>
 <span id="cb15-132"><a href="#cb15-132"></a></span>
-<span id="cb15-133"><a href="#cb15-133"></a><span class="fu">#### Recessed dryer, real world</span></span>
+<span id="cb15-133"><a href="#cb15-133"></a><span class="fu">#### Recessed dryer, htfh</span></span>
 <span id="cb15-134"><a href="#cb15-134"></a></span>
 <span id="cb15-137"><a href="#cb15-137"></a><span class="in">```{r}</span></span>
 <span id="cb15-138"><a href="#cb15-138"></a><span class="co">#| code-fold: true</span></span>
@@ -5809,7 +5808,7 @@ height: 0px !important;
 <span id="cb15-148"><a href="#cb15-148"></a><span class="co">#get_summary_stats(H1N1_air_recessed_rw)</span></span>
 <span id="cb15-149"><a href="#cb15-149"></a><span class="in">```</span></span>
 <span id="cb15-150"><a href="#cb15-150"></a></span>
-<span id="cb15-151"><a href="#cb15-151"></a><span class="fu">#### Surface-mounted dryer, real world</span></span>
+<span id="cb15-151"><a href="#cb15-151"></a><span class="fu">#### Surface-mounted dryer, htfh</span></span>
 <span id="cb15-152"><a href="#cb15-152"></a></span>
 <span id="cb15-155"><a href="#cb15-155"></a><span class="in">```{r}</span></span>
 <span id="cb15-156"><a href="#cb15-156"></a><span class="co">#| code-fold: true</span></span>
@@ -5825,7 +5824,7 @@ height: 0px !important;
 <span id="cb15-166"><a href="#cb15-166"></a><span class="co">#get_summary_stats(H1N1_air_surfmount_rw)</span></span>
 <span id="cb15-167"><a href="#cb15-167"></a><span class="in">```</span></span>
 <span id="cb15-168"><a href="#cb15-168"></a></span>
-<span id="cb15-169"><a href="#cb15-169"></a><span class="fu">#### Non HEPA real world</span></span>
+<span id="cb15-169"><a href="#cb15-169"></a><span class="fu">#### Non HEPA htfh</span></span>
 <span id="cb15-170"><a href="#cb15-170"></a></span>
 <span id="cb15-173"><a href="#cb15-173"></a><span class="in">```{r}</span></span>
 <span id="cb15-174"><a href="#cb15-174"></a><span class="co">#| code-fold: true</span></span>
@@ -5859,7 +5858,7 @@ height: 0px !important;
 <span id="cb15-204"><a href="#cb15-204"></a><span class="co">#get_summary_stats(H3N2_air_pt_low)</span></span>
 <span id="cb15-205"><a href="#cb15-205"></a><span class="in">```</span></span>
 <span id="cb15-206"><a href="#cb15-206"></a></span>
-<span id="cb15-207"><a href="#cb15-207"></a><span class="fu">#### Recessed dryer, real world</span></span>
+<span id="cb15-207"><a href="#cb15-207"></a><span class="fu">#### Recessed dryer, htfh</span></span>
 <span id="cb15-208"><a href="#cb15-208"></a></span>
 <span id="cb15-211"><a href="#cb15-211"></a><span class="in">```{r}</span></span>
 <span id="cb15-212"><a href="#cb15-212"></a><span class="co">#| code-fold: true</span></span>
@@ -5875,7 +5874,7 @@ height: 0px !important;
 <span id="cb15-222"><a href="#cb15-222"></a><span class="co">#get_summary_stats(H3N2_air_recessed_rw)</span></span>
 <span id="cb15-223"><a href="#cb15-223"></a><span class="in">```</span></span>
 <span id="cb15-224"><a href="#cb15-224"></a></span>
-<span id="cb15-225"><a href="#cb15-225"></a><span class="fu">#### Surface-mounted dryer, real world</span></span>
+<span id="cb15-225"><a href="#cb15-225"></a><span class="fu">#### Surface-mounted dryer, htfh</span></span>
 <span id="cb15-226"><a href="#cb15-226"></a></span>
 <span id="cb15-229"><a href="#cb15-229"></a><span class="in">```{r}</span></span>
 <span id="cb15-230"><a href="#cb15-230"></a><span class="co">#| code-fold: true</span></span>
@@ -5891,7 +5890,7 @@ height: 0px !important;
 <span id="cb15-240"><a href="#cb15-240"></a><span class="co">#get_summary_stats(H3N2_air_surfmount_rw)</span></span>
 <span id="cb15-241"><a href="#cb15-241"></a><span class="in">```</span></span>
 <span id="cb15-242"><a href="#cb15-242"></a></span>
-<span id="cb15-243"><a href="#cb15-243"></a><span class="fu">#### Non HEPA real world</span></span>
+<span id="cb15-243"><a href="#cb15-243"></a><span class="fu">#### Non HEPA htfh</span></span>
 <span id="cb15-244"><a href="#cb15-244"></a></span>
 <span id="cb15-247"><a href="#cb15-247"></a><span class="in">```{r}</span></span>
 <span id="cb15-248"><a href="#cb15-248"></a><span class="co">#| code-fold: true</span></span>
@@ -5937,7 +5936,7 @@ height: 0px !important;
 <span id="cb15-290"><a href="#cb15-290"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;H1N1&quot;</span>),</span>
 <span id="cb15-291"><a href="#cb15-291"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;Low Titer&quot;</span>),</span>
 <span id="cb15-292"><a href="#cb15-292"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Paper Towels&quot;</span>, H1N1_air_pt_low),</span>
-<span id="cb15-293"><a href="#cb15-293"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;Real-World&quot;</span>),</span>
+<span id="cb15-293"><a href="#cb15-293"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;High-Titer Food Handling&quot;</span>),</span>
 <span id="cb15-294"><a href="#cb15-294"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Recessed Dryer&quot;</span>, H1N1_air_recessed_rw),</span>
 <span id="cb15-295"><a href="#cb15-295"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Surface-Mounted Dryer (HEPA)&quot;</span>, H1N1_air_surfmount_rw),</span>
 <span id="cb15-296"><a href="#cb15-296"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Surface-Mounted Dryer (non-HEPA)&quot;</span>, H1N1_air_nonhepa_rw),</span>
@@ -5945,7 +5944,7 @@ height: 0px !important;
 <span id="cb15-298"><a href="#cb15-298"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;H3N2&quot;</span>),</span>
 <span id="cb15-299"><a href="#cb15-299"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;Low Titer&quot;</span>),</span>
 <span id="cb15-300"><a href="#cb15-300"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Paper Towels&quot;</span>, H3N2_air_pt_low),</span>
-<span id="cb15-301"><a href="#cb15-301"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;Real-World&quot;</span>),</span>
+<span id="cb15-301"><a href="#cb15-301"></a>  <span class="fu">air_section_row</span>(<span class="st">&quot;High-Titer Food Handling&quot;</span>),</span>
 <span id="cb15-302"><a href="#cb15-302"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Recessed Dryer&quot;</span>, H3N2_air_recessed_rw),</span>
 <span id="cb15-303"><a href="#cb15-303"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Surface-Mounted Dryer (HEPA)&quot;</span>, H3N2_air_surfmount_rw),</span>
 <span id="cb15-304"><a href="#cb15-304"></a>  <span class="fu">air_summary_row</span>(<span class="st">&quot;Surface-Mounted Dryer (non-HEPA)&quot;</span>, H3N2_air_nonhepa_rw)</span>
@@ -5955,7 +5954,7 @@ height: 0px !important;
 <span id="cb15-308"><a href="#cb15-308"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
 <span id="cb15-309"><a href="#cb15-309"></a>    <span class="at">.air_row_type =</span> dplyr<span class="sc">::</span><span class="fu">case_when</span>(</span>
 <span id="cb15-310"><a href="#cb15-310"></a>      Scenario <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;H1N1&quot;</span>, <span class="st">&quot;H3N2&quot;</span>) <span class="sc">~</span> <span class="st">&quot;virus&quot;</span>,</span>
-<span id="cb15-311"><a href="#cb15-311"></a>      Scenario <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Low Titer&quot;</span>, <span class="st">&quot;Real-World&quot;</span>) <span class="sc">~</span> <span class="st">&quot;subheader&quot;</span>,</span>
+<span id="cb15-311"><a href="#cb15-311"></a>      Scenario <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Low Titer&quot;</span>, <span class="st">&quot;High-Titer Food Handling&quot;</span>) <span class="sc">~</span> <span class="st">&quot;subheader&quot;</span>,</span>
 <span id="cb15-312"><a href="#cb15-312"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">&quot;data&quot;</span></span>
 <span id="cb15-313"><a href="#cb15-313"></a>    )</span>
 <span id="cb15-314"><a href="#cb15-314"></a>  )</span>
@@ -6018,14 +6017,13 @@ height: 0px !important;
 <span id="cb15-371"><a href="#cb15-371"></a>    )</span>
 <span id="cb15-372"><a href="#cb15-372"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb15-373"><a href="#cb15-373"></a>  gt<span class="sc">::</span><span class="fu">tab_source_note</span>(</span>
-<span id="cb15-374"><a href="#cb15-374"></a>    <span class="at">source_note =</span> <span class="st">&quot;Light orange indicates risk &gt;1 in 100,000 (1e-5); red indicates risk &gt;1 in 10,000 (1e-4).&quot;</span></span>
+<span id="cb15-374"><a href="#cb15-374"></a>    <span class="at">source_note =</span> <span class="st">&quot;Light orange indicates risk &gt;1 in 1,000,000 (1e-6)&quot;</span></span>
 <span id="cb15-375"><a href="#cb15-375"></a>  )</span>
 <span id="cb15-376"><a href="#cb15-376"></a></span>
-<span id="cb15-377"><a href="#cb15-377"></a>air_table <span class="ot">&lt;-</span> <span class="fu">apply_air_risk_color</span>(air_table, air_results, <span class="st">&quot;#FCE4D6&quot;</span>, <span class="at">lower =</span> <span class="fl">1e-5</span>, <span class="at">upper =</span> <span class="fl">1e-4</span>)</span>
-<span id="cb15-378"><a href="#cb15-378"></a>air_table <span class="ot">&lt;-</span> <span class="fu">apply_air_risk_color</span>(air_table, air_results, <span class="st">&quot;#F8696B&quot;</span>, <span class="at">lower =</span> <span class="fl">1e-4</span>)</span>
-<span id="cb15-379"><a href="#cb15-379"></a></span>
-<span id="cb15-380"><a href="#cb15-380"></a>air_table</span>
-<span id="cb15-381"><a href="#cb15-381"></a><span class="in">```</span></span>
+<span id="cb15-377"><a href="#cb15-377"></a>air_table <span class="ot">&lt;-</span> <span class="fu">apply_air_risk_color</span>(air_table, air_results, <span class="st">&quot;#FCE4D6&quot;</span>, <span class="at">lower =</span> <span class="fl">1e-6</span>)</span>
+<span id="cb15-378"><a href="#cb15-378"></a></span>
+<span id="cb15-379"><a href="#cb15-379"></a>air_table</span>
+<span id="cb15-380"><a href="#cb15-380"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
