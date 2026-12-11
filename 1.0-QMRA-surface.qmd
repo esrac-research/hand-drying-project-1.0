@@ -92,7 +92,7 @@ data_long <- data_long |>
 
 #### Surface Concentrations
 
-Note: 10 cm^2^ areas were sampled, a conversion for 1 cm^2^ assumed contact area with fingertip was completed within the data spreadsheet. Air samples were also previously converted from per liter to m^3^.
+Note: 100 cm\^2 areas were sampled, a conversion for 1 cm^2^ assumed contact area with fingertip was completed within the data spreadsheet. Air samples were also previously converted from per liter to m\^3.
 
 ```{r}
 #| code-fold: true
@@ -119,44 +119,44 @@ get_surface_value <- function(data, surface, device) {
     pull(all_of(device))
 }
 
-surface_means_phix_real <- get_surface_means("phix", "realworld")
+surface_means_phix_htfh <- get_surface_means("phix", "htfh")
 surface_means_phix_low <- get_surface_means("phix", "lowtiter")
-surface_means_ecoli_real <- get_surface_means("ecoli", "realworld")
+surface_means_ecoli_htfh <- get_surface_means("ecoli", "htfh")
 surface_means_ecoli_low <- get_surface_means("ecoli", "lowtiter")
 
 
-# PHIX — REAL WORLD
+#PHIX — htfh
 
-c_phix_rw_handle_recessed   <- get_surface_value(surface_means_phix_real, 
+c_phix_rw_handle_recessed   <- get_surface_value(surface_means_phix_htfh, 
                                                  "Door Handle", 
                                                  "Hand dryer (recessed)")
-c_phix_rw_dispenser_recessed <- get_surface_value(surface_means_phix_real, 
+c_phix_rw_dispenser_recessed <- get_surface_value(surface_means_phix_htfh, 
                                                   "Device Outlet Surface", 
                                                   "Hand dryer (recessed)")
-c_phix_rw_handle_surface    <- get_surface_value(surface_means_phix_real, 
+c_phix_rw_handle_surface    <- get_surface_value(surface_means_phix_htfh, 
                                                  "Door Handle", 
                                                  "Hand dryer (surface-mounted, HEPA)")
-c_phix_rw_dispenser_surface <- get_surface_value(surface_means_phix_real, 
+c_phix_rw_dispenser_surface <- get_surface_value(surface_means_phix_htfh, 
                                                  "Device Outlet Surface", 
                                                  "Hand dryer (surface-mounted, HEPA)")
-c_phix_rw_handle_nonhepa    <- get_surface_value(surface_means_phix_real, 
+c_phix_rw_handle_nonhepa    <- get_surface_value(surface_means_phix_htfh, 
                                                  "Door Handle", 
                                                  "Hand dryer (surface-mounted, non-HEPA)")
-c_phix_rw_dispenser_nonhepa <- get_surface_value(surface_means_phix_real, 
+c_phix_rw_dispenser_nonhepa <- get_surface_value(surface_means_phix_htfh, 
                                                  "Device Outlet Surface", 
                                                  "Hand dryer (surface-mounted, non-HEPA)")
-c_phix_rw_handle_pt         <- get_surface_value(surface_means_phix_real, 
+c_phix_rw_handle_pt         <- get_surface_value(surface_means_phix_htfh, 
                                                  "Door Handle", 
                                                  "Paper towel")
-c_phix_rw_bin_pt            <- get_surface_value(surface_means_phix_real, 
+c_phix_rw_bin_pt            <- get_surface_value(surface_means_phix_htfh, 
                                                  "Waste Bin Lid", 
                                                  "Paper towel")
-c_phix_rw_dispenser_pt      <- get_surface_value(surface_means_phix_real, 
+c_phix_rw_dispenser_pt      <- get_surface_value(surface_means_phix_htfh, 
                                                  "Device Outlet Surface", 
                                                  "Paper towel")
 
 
-# PHIX — LOW TITER
+#PHIX — LOW TITER
 
 c_phix_low_handle_recessed   <- get_surface_value(surface_means_phix_low, 
                                                   "Door Handle", 
@@ -180,38 +180,38 @@ c_phix_low_dispenser_pt      <- get_surface_value(surface_means_phix_low,
                                                   "Device Outlet Surface", 
                                                   "Paper towel")
 
-# E. coli – real world (rw)
+#E. coli – htfh
 
-c_ecoli_rw_dispenser_recessed <- get_surface_value(surface_means_ecoli_real, 
+c_ecoli_rw_dispenser_recessed <- get_surface_value(surface_means_ecoli_htfh, 
                                                    "Device Outlet Surface", 
                                                    "Hand dryer (recessed)")
-c_ecoli_rw_handle_recessed    <- get_surface_value(surface_means_ecoli_real, 
+c_ecoli_rw_handle_recessed    <- get_surface_value(surface_means_ecoli_htfh, 
                                                    "Door Handle", 
                                                    "Hand dryer (recessed)")
-c_ecoli_rw_dispenser_surf     <- get_surface_value(surface_means_ecoli_real, 
+c_ecoli_rw_dispenser_surf     <- get_surface_value(surface_means_ecoli_htfh, 
                                                    "Device Outlet Surface", 
                                                    "Hand dryer (surface-mounted, HEPA)")
-c_ecoli_rw_handle_surf        <- get_surface_value(surface_means_ecoli_real, 
+c_ecoli_rw_handle_surf        <- get_surface_value(surface_means_ecoli_htfh, 
                                                    "Door Handle", 
                                                    "Hand dryer (surface-mounted, HEPA)")
-c_ecoli_rw_dispenser_nonhepa  <- get_surface_value(surface_means_ecoli_real,
+c_ecoli_rw_dispenser_nonhepa  <- get_surface_value(surface_means_ecoli_htfh,
                                                    "Device Outlet Surface", 
                                                    "Hand dryer (surface-mounted, non-HEPA)")
-c_ecoli_rw_handle_nonhepa     <- get_surface_value(surface_means_ecoli_real, 
+c_ecoli_rw_handle_nonhepa     <- get_surface_value(surface_means_ecoli_htfh, 
                                                    "Door Handle", 
                                                    "Hand dryer (surface-mounted, non-HEPA)")
-c_ecoli_rw_dispenser_pt       <- get_surface_value(surface_means_ecoli_real, 
+c_ecoli_rw_dispenser_pt       <- get_surface_value(surface_means_ecoli_htfh, 
                                                    "Device Outlet Surface", 
                                                    "Paper towel")
-c_ecoli_rw_handle_pt          <- get_surface_value(surface_means_ecoli_real, 
+c_ecoli_rw_handle_pt          <- get_surface_value(surface_means_ecoli_htfh, 
                                                    "Door Handle", 
                                                    "Paper towel")
-c_ecoli_rw_bin_pt             <- get_surface_value(surface_means_ecoli_real, 
+c_ecoli_rw_bin_pt             <- get_surface_value(surface_means_ecoli_htfh, 
                                                    "Waste Bin Lid", 
                                                    "Paper towel")
 
 
-# E. coli – low titer (low)
+#E. coli – low titer (low)
 
 c_ecoli_low_dispenser_recessed <- get_surface_value(surface_means_ecoli_low, 
                                                     "Device Outlet Surface", 
@@ -243,9 +243,9 @@ c_ecoli_low_bin_pt             <- get_surface_value(surface_means_ecoli_low,
 
 device_surface_table <- function(device_name, label) {
   bind_rows(
-    mutate(surface_means_ecoli_real, organism = "ecoli", scenario = "realworld"),
+    mutate(surface_means_ecoli_htfh, organism = "ecoli", scenario = "htfh"),
     mutate(surface_means_ecoli_low,  organism = "ecoli", scenario = "lowtiter"),
-    mutate(surface_means_phix_real, organism = "phix",  scenario = "realworld"),
+    mutate(surface_means_phix_htfh, organism = "phix",  scenario = "htfh"),
     mutate(surface_means_phix_low,  organism = "phix",  scenario = "lowtiter")
   ) |>
     transmute(
@@ -259,7 +259,7 @@ device_surface_table <- function(device_name, label) {
     gt::tab_header(title = paste("Mean Concentrations for", label))
 }
 
-# Generate tables
+
 device_surface_table("Hand dryer (recessed)", "Recessed Dryer")
 device_surface_table("Hand dryer (surface-mounted, HEPA)", "Surface-Mounted Dryer")
 device_surface_table("Hand dryer (surface-mounted, non-HEPA)", "Nonhepa")
@@ -275,7 +275,7 @@ Heatmap of adjusted means
 #| output: false
 
 tile_stats <- data_long %>%
-  filter(scenario %in% c("lowtiter","realworld")) %>%  
+  filter(scenario %in% c("lowtiter","htfh")) %>%  
   group_by(organism, scenario, sample_desc, dry_type) %>%
   summarise(
     mean_raw = mean(concentration, na.rm = TRUE),
@@ -318,7 +318,7 @@ ggplot(
     cols = vars(scenario),
     labeller = labeller(
       organism = c(ecoli = "*E. coli*", phix = "Phi-X"),
-      scenario = c(lowtiter = "Low titer", realworld = "Real world")
+      scenario = c(lowtiter = "Low-Titer Water Inoculation (LT-W)", htfh = "High-Titer Food Handling (HT-FH)")
     ),
     scales = "free_x",     
   space = "free_x"
@@ -539,9 +539,9 @@ ecoli_surf_low <- beta_Poisson_function(
 #get_summary_stats(ecoli_surf_low)
 ```
 
-### Real world
+### High-Titer Food Handling (HT-FH)
 
-#### Paper towels, real world
+#### Paper towels, htfh
 
 ```{r}
 #| code-fold: true
@@ -563,7 +563,7 @@ ecoli_pt_rw <- beta_Poisson_function(
 
 ```
 
-#### Recessed dryer, real world
+#### Recessed dryer, htfh
 
 ```{r}
 #| code-fold: true
@@ -583,7 +583,7 @@ ecoli_recessed_rw <- beta_Poisson_function(
 #get_summary_stats(ecoli_recessed_rw)
 ```
 
-#### Surface-mounted dryer, real world
+#### Surface-mounted dryer, htfh
 
 ```{r}
 #| code-fold: true
@@ -603,7 +603,7 @@ ecoli_surf_rw <- beta_Poisson_function(
 #get_summary_stats(ecoli_surf_rw)
 ```
 
-#### Non HEPA, real world
+#### Non HEPA, htfh
 
 ```{r}
 #| code-fold: true
@@ -682,9 +682,9 @@ noro_surf_low <- fractional_function(
 #get_summary_stats(noro_surf_low)
 ```
 
-### Real World
+### High-Titer Food Handling (HT-FH)
 
-#### Paper towels, real world
+#### Paper towels, htfh
 
 ```{r}
 #| code-fold: true
@@ -703,7 +703,7 @@ noro_pt_rw <- fractional_function(
 #get_summary_stats(noro_pt_rw)
 ```
 
-#### Recessed dryer, real world
+#### Recessed dryer, htfh
 
 ```{r}
 #| code-fold: true
@@ -721,7 +721,7 @@ noro_recessed_rw <- fractional_function(
 #get_summary_stats(noro_recessed_rw)
 ```
 
-#### Surface-mounted dryer, real world
+#### Surface-mounted dryer, htfh
 
 ```{r}
 #| code-fold: true
@@ -739,7 +739,7 @@ noro_surf_rw <- fractional_function(
 #get_summary_stats(noro_surf_rw)
 ```
 
-#### Non HEPA, real world
+#### Non HEPA, htfh
 
 ```{r}
 #| code-fold: true
@@ -788,7 +788,7 @@ surface_results <- dplyr::bind_rows(
   summary_row("Paper Towels", ecoli_pt_low),
   summary_row("Recessed Dryer", ecoli_recessed_low),
   summary_row("Surface-Mounted Dryer", ecoli_surf_low),
-  section_row("Real-World"),
+  section_row("High-Titer Food Handling"),
   summary_row("Paper Towels", ecoli_pt_rw),
   summary_row("Recessed Dryer", ecoli_recessed_rw),
   summary_row("Surface-Mounted Dryer (HEPA)", ecoli_surf_rw),
@@ -799,7 +799,7 @@ surface_results <- dplyr::bind_rows(
   summary_row("Paper Towels", noro_pt_low),
   summary_row("Recessed Dryer", noro_recessed_low),
   summary_row("Surface-Mounted Dryer", noro_surf_low),
-  section_row("Real-World"),
+  section_row("High-Titer Food Handling"),
   summary_row("Paper Towels", noro_pt_rw),
   summary_row("Recessed Dryer", noro_recessed_rw),
   summary_row("Surface-Mounted Dryer (HEPA)", noro_surf_rw),
@@ -810,7 +810,7 @@ surface_results <- surface_results |>
   dplyr::mutate(
     .row_type = dplyr::case_when(
       Scenario %in% c("*E. coli*", "Norovirus") ~ "germ",
-      Scenario %in% c("Low Titer", "Real-World")  ~ "subheader",
+      Scenario %in% c("Low Titer", "High-Titer Food Handling")  ~ "subheader",
       TRUE ~ "data"
     )
   )
@@ -856,7 +856,7 @@ surface_table <- surface_results |>
     style = gt::cell_text(weight = "bold"),
     locations = gt::cells_column_labels()
   ) |>
-  # Germ-level rows (E. coli, Norovirus): bold
+  #germ-level rows 
   gt::tab_style(
     style = list(
       gt::cell_text(weight = "bold")
@@ -865,7 +865,7 @@ surface_table <- surface_results |>
       rows = surface_results$.row_type == "germ"
     )
   ) |>
-  # Subheader rows (Low Titer, Real-World): bold only
+  #subheader rows (Low Titer, htfh)
   gt::tab_style(
     style = gt::cell_text(weight = "bold"),
     locations = gt::cells_body(
@@ -873,12 +873,10 @@ surface_table <- surface_results |>
     )
   ) |>
   gt::tab_source_note(
-    source_note = "Light orange indicates risk >1 in 100,000 (1e-5); red indicates risk >1 in 10,000 (1e-4)."
+    source_note = "Light orange indicates risk >1 in 1,000,000 (1e-6)"
   )
 
-# Apply threshold coloring cell-by-cell (the only reliable way in gt)
-surface_table <- apply_risk_color(surface_table, surface_results, "#FCE4D6", lower = 1e-5, upper = 1e-4)
-surface_table <- apply_risk_color(surface_table, surface_results, "#F8696B", lower = 1e-4)
+surface_table <- apply_risk_color(surface_table, surface_results, "#FCE4D6", lower = 1e-6)
 
 surface_table
 ```

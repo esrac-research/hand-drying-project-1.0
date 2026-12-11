@@ -42,7 +42,7 @@ set.seed(103106)
 
 Restroom occupancy time was estimated using published public restroom observational data. To represent a general population without sex-specific stratification, a 50/50 average was applied across male and female observations from these studies, resulting in a mean dwell time of 137.6 seconds (2.29 minutes).
 
-Only four of the viral exposure conditions produced detectable airborne concentrations. For these, concentrations were averaged across all replicates and sampling distances (n = 9) to generate fixed input values for the model. Conditions with no detectable virus across all replicates (dryers at low concentrations, paper towels at real-word levels) automatically resulted in zero-value risks due to the absence of measurable exposure.
+Only four of the viral exposure conditions produced detectable airborne concentrations. For these, concentrations were averaged across all replicates and sampling distances (n = 9) to generate fixed input values for the model. Conditions with no detectable virus across all replicates (dryers at low concentrations, paper towels at high-titer food handling (htfh) levels) automatically resulted in zero-value risks due to the absence of measurable exposure.
 
 ```{r}
 
@@ -116,10 +116,10 @@ H1N1_air_pt_low <-beta_Poisson_function(
   n50=H1N1_n50
   )
 
-get_summary_stats(H1N1_air_pt_low)
+#get_summary_stats(H1N1_air_pt_low)
 ```
 
-#### Recessed dryer, real world
+#### Recessed dryer, htfh
 
 ```{r}
 #| code-fold: true
@@ -132,10 +132,10 @@ H1N1_air_recessed_rw <-beta_Poisson_function(
   n50=H1N1_n50
   )
 
-get_summary_stats(H1N1_air_recessed_rw)
+#get_summary_stats(H1N1_air_recessed_rw)
 ```
 
-#### Surface-mounted dryer, real world
+#### Surface-mounted dryer, htfh
 
 ```{r}
 #| code-fold: true
@@ -148,10 +148,10 @@ H1N1_air_surfmount_rw <-beta_Poisson_function(
   n50=H1N1_n50
   )
 
-get_summary_stats(H1N1_air_surfmount_rw)
+#get_summary_stats(H1N1_air_surfmount_rw)
 ```
 
-#### Non HEPA real world
+#### Non HEPA htfh
 
 ```{r}
 #| code-fold: true
@@ -164,7 +164,7 @@ H1N1_air_nonhepa_rw <-beta_Poisson_function(
   n50=H1N1_n50
   )
 
-get_summary_stats(H1N1_air_nonhepa_rw)
+#get_summary_stats(H1N1_air_nonhepa_rw)
 ```
 
 ## H3N2
@@ -182,10 +182,10 @@ H3N2_air_pt_low <-beta_Poisson_function(
   n50=H3N2_n50
   )
 
-get_summary_stats(H3N2_air_pt_low)
+#get_summary_stats(H3N2_air_pt_low)
 ```
 
-#### Recessed dryer, real world
+#### Recessed dryer, htfh
 
 ```{r}
 #| code-fold: true
@@ -198,10 +198,10 @@ H3N2_air_recessed_rw <-beta_Poisson_function(
   n50=H3N2_n50
   )
 
-get_summary_stats(H3N2_air_recessed_rw)
+#get_summary_stats(H3N2_air_recessed_rw)
 ```
 
-#### Surface-mounted dryer, real world
+#### Surface-mounted dryer, htfh
 
 ```{r}
 #| code-fold: true
@@ -214,10 +214,10 @@ H3N2_air_surfmount_rw <-beta_Poisson_function(
   n50=H3N2_n50
   )
 
-get_summary_stats(H3N2_air_surfmount_rw)
+#get_summary_stats(H3N2_air_surfmount_rw)
 ```
 
-#### Non HEPA real world
+#### Non HEPA htfh
 
 ```{r}
 #| code-fold: true
@@ -230,7 +230,7 @@ H3N2_air_nonhepa_rw <-beta_Poisson_function(
   n50=H3N2_n50
   )
 
-get_summary_stats(H3N2_air_nonhepa_rw)
+#get_summary_stats(H3N2_air_nonhepa_rw)
 ```
 
 ## Results Summary
@@ -263,7 +263,7 @@ air_results <- dplyr::bind_rows(
   air_section_row("H1N1"),
   air_section_row("Low Titer"),
   air_summary_row("Paper Towels", H1N1_air_pt_low),
-  air_section_row("Real-World"),
+  air_section_row("High-Titer Food Handling"),
   air_summary_row("Recessed Dryer", H1N1_air_recessed_rw),
   air_summary_row("Surface-Mounted Dryer (HEPA)", H1N1_air_surfmount_rw),
   air_summary_row("Surface-Mounted Dryer (non-HEPA)", H1N1_air_nonhepa_rw),
@@ -271,7 +271,7 @@ air_results <- dplyr::bind_rows(
   air_section_row("H3N2"),
   air_section_row("Low Titer"),
   air_summary_row("Paper Towels", H3N2_air_pt_low),
-  air_section_row("Real-World"),
+  air_section_row("High-Titer Food Handling"),
   air_summary_row("Recessed Dryer", H3N2_air_recessed_rw),
   air_summary_row("Surface-Mounted Dryer (HEPA)", H3N2_air_surfmount_rw),
   air_summary_row("Surface-Mounted Dryer (non-HEPA)", H3N2_air_nonhepa_rw)
@@ -281,7 +281,7 @@ air_results <- air_results |>
   dplyr::mutate(
     .air_row_type = dplyr::case_when(
       Scenario %in% c("H1N1", "H3N2") ~ "virus",
-      Scenario %in% c("Low Titer", "Real-World") ~ "subheader",
+      Scenario %in% c("Low Titer", "High-Titer Food Handling") ~ "subheader",
       TRUE ~ "data"
     )
   )
@@ -344,11 +344,10 @@ air_table <- air_results |>
     )
   ) |>
   gt::tab_source_note(
-    source_note = "Light orange indicates risk >1 in 100,000 (1e-5); red indicates risk >1 in 10,000 (1e-4)."
+    source_note = "Light orange indicates risk >1 in 1,000,000 (1e-6)"
   )
 
-air_table <- apply_air_risk_color(air_table, air_results, "#FCE4D6", lower = 1e-5, upper = 1e-4)
-air_table <- apply_air_risk_color(air_table, air_results, "#F8696B", lower = 1e-4)
+air_table <- apply_air_risk_color(air_table, air_results, "#FCE4D6", lower = 1e-6)
 
 air_table
 ```
